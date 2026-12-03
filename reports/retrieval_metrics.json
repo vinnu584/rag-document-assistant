@@ -1,0 +1,27 @@
+{
+  "n_questions": 30,
+  "n_chunks": 936,
+  "results": [
+    {
+      "method": "bm25",
+      "hit@1": 0.8,
+      "hit@3": 0.933,
+      "hit@5": 0.967,
+      "MRR": 0.874
+    },
+    {
+      "method": "tfidf",
+      "hit@1": 0.867,
+      "hit@3": 0.967,
+      "hit@5": 1.0,
+      "MRR": 0.918
+    },
+    {
+      "method": "hybrid",
+      "hit@1": 0.767,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "MRR": 0.878
+    }
+  ]
+}

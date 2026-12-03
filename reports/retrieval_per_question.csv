@@ -1,0 +1,91 @@
+method,question,expected,top1_pep,first_correct_rank
+bm25,What is the maximum recommended line length for Python code?,[8],8,1
+bm25,Should I use tabs or spaces for indentation?,[8],8,1
+bm25,How should constants be named?,[8],635,2
+bm25,Should a line break come before or after a binary operator?,[8],8,1
+bm25,Which aphorism says there should be one obvious way to do it?,[20],584,2
+bm25,How should a one-line docstring be formatted?,[257],257,1
+bm25,What should a multi-line docstring look like?,[257],257,1
+bm25,How do I write type hints for function arguments and return values?,"[484, 3107]",484,1
+bm25,What was the original proposal for function annotations?,[3107],484,8
+bm25,How do I annotate the type of a variable?,"[526, 484]",526,1
+bm25,What is the walrus operator and why was it added?,[572],635,2
+bm25,How do formatted string literals (f-strings) work?,"[498, 701]",701,1
+bm25,Can I reuse the same quotes inside an f-string expression?,[701],701,1
+bm25,How do I write a match statement with case patterns?,"[634, 636]",636,1
+bm25,Why was structural pattern matching added to Python?,[635],635,1
+bm25,What does the dataclass decorator generate automatically?,[557],557,1
+bm25,How do positional-only parameters with a slash work?,[570],570,1
+bm25,How can I merge two dictionaries with an operator?,[584],584,1
+bm25,Can I use list[int] instead of typing.List in annotations?,[585],604,3
+bm25,How do I restrict a value to specific literal values in a type hint?,[586],586,1
+bm25,How do I type a dictionary with a fixed set of string keys?,[589],589,1
+bm25,Which old standard library modules were removed as dead batteries?,[594],594,1
+bm25,Can I write a union type as int | str?,[604],604,1
+bm25,How do I remove a prefix or suffix from a string?,[616],616,1
+bm25,How do I make zip raise an error when the iterables have different lengths?,[618],618,1
+bm25,What are exception groups and the except star syntax?,[654],654,1
+bm25,How do I annotate a method that returns an instance of its own class?,[673],557,4
+bm25,What is the new syntax for declaring type parameters on generic classes?,[695],695,1
+bm25,How can the global interpreter lock be made optional?,[703],703,1
+bm25,What do the async and await keywords do for coroutines?,[492],492,1
+tfidf,What is the maximum recommended line length for Python code?,[8],8,1
+tfidf,Should I use tabs or spaces for indentation?,[8],8,1
+tfidf,How should constants be named?,[8],8,1
+tfidf,Should a line break come before or after a binary operator?,[8],8,1
+tfidf,Which aphorism says there should be one obvious way to do it?,[20],584,2
+tfidf,How should a one-line docstring be formatted?,[257],257,1
+tfidf,What should a multi-line docstring look like?,[257],257,1
+tfidf,How do I write type hints for function arguments and return values?,"[484, 3107]",484,1
+tfidf,What was the original proposal for function annotations?,[3107],3107,1
+tfidf,How do I annotate the type of a variable?,"[526, 484]",526,1
+tfidf,What is the walrus operator and why was it added?,[572],635,2
+tfidf,How do formatted string literals (f-strings) work?,"[498, 701]",498,1
+tfidf,Can I reuse the same quotes inside an f-string expression?,[701],701,1
+tfidf,How do I write a match statement with case patterns?,"[634, 636]",634,1
+tfidf,Why was structural pattern matching added to Python?,[635],635,1
+tfidf,What does the dataclass decorator generate automatically?,[557],557,1
+tfidf,How do positional-only parameters with a slash work?,[570],570,1
+tfidf,How can I merge two dictionaries with an operator?,[584],584,1
+tfidf,Can I use list[int] instead of typing.List in annotations?,[585],604,3
+tfidf,How do I restrict a value to specific literal values in a type hint?,[586],484,5
+tfidf,How do I type a dictionary with a fixed set of string keys?,[589],589,1
+tfidf,Which old standard library modules were removed as dead batteries?,[594],594,1
+tfidf,Can I write a union type as int | str?,[604],604,1
+tfidf,How do I remove a prefix or suffix from a string?,[616],616,1
+tfidf,How do I make zip raise an error when the iterables have different lengths?,[618],618,1
+tfidf,What are exception groups and the except star syntax?,[654],654,1
+tfidf,How do I annotate a method that returns an instance of its own class?,[673],673,1
+tfidf,What is the new syntax for declaring type parameters on generic classes?,[695],695,1
+tfidf,How can the global interpreter lock be made optional?,[703],703,1
+tfidf,What do the async and await keywords do for coroutines?,[492],492,1
+hybrid,What is the maximum recommended line length for Python code?,[8],8,1
+hybrid,Should I use tabs or spaces for indentation?,[8],8,1
+hybrid,How should constants be named?,[8],8,1
+hybrid,Should a line break come before or after a binary operator?,[8],8,1
+hybrid,Which aphorism says there should be one obvious way to do it?,[20],584,2
+hybrid,How should a one-line docstring be formatted?,[257],257,1
+hybrid,What should a multi-line docstring look like?,[257],257,1
+hybrid,How do I write type hints for function arguments and return values?,"[484, 3107]",484,1
+hybrid,What was the original proposal for function annotations?,[3107],570,2
+hybrid,How do I annotate the type of a variable?,"[526, 484]",526,1
+hybrid,What is the walrus operator and why was it added?,[572],635,2
+hybrid,How do formatted string literals (f-strings) work?,"[498, 701]",701,1
+hybrid,Can I reuse the same quotes inside an f-string expression?,[701],498,2
+hybrid,How do I write a match statement with case patterns?,"[634, 636]",634,1
+hybrid,Why was structural pattern matching added to Python?,[635],635,1
+hybrid,What does the dataclass decorator generate automatically?,[557],557,1
+hybrid,How do positional-only parameters with a slash work?,[570],570,1
+hybrid,How can I merge two dictionaries with an operator?,[584],584,1
+hybrid,Can I use list[int] instead of typing.List in annotations?,[585],604,2
+hybrid,How do I restrict a value to specific literal values in a type hint?,[586],484,2
+hybrid,How do I type a dictionary with a fixed set of string keys?,[589],589,1
+hybrid,Which old standard library modules were removed as dead batteries?,[594],594,1
+hybrid,Can I write a union type as int | str?,[604],604,1
+hybrid,How do I remove a prefix or suffix from a string?,[616],616,1
+hybrid,How do I make zip raise an error when the iterables have different lengths?,[618],618,1
+hybrid,What are exception groups and the except star syntax?,[654],654,1
+hybrid,How do I annotate a method that returns an instance of its own class?,[673],557,3
+hybrid,What is the new syntax for declaring type parameters on generic classes?,[695],695,1
+hybrid,How can the global interpreter lock be made optional?,[703],703,1
+hybrid,What do the async and await keywords do for coroutines?,[492],492,1
