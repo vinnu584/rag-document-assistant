@@ -1,0 +1,9 @@
+rank_bm25>=0.2
+scikit-learn>=1.4
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+anthropic>=0.40
+streamlit>=1.31
+pytest>=8.0
+python-dotenv>=1.0
