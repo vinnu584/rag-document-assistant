@@ -6,12 +6,14 @@ relevant passages), so the app still works for retrieval demos.
 Usage:
     python src/generate.py "What is the maximum recommended line length?"
 """
+
 import os
 import sys
 from pathlib import Path
 
 try:  # load ANTHROPIC_API_KEY from a .env file if python-dotenv is installed
     from dotenv import load_dotenv
+
     load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 except ImportError:
     pass
@@ -28,27 +30,34 @@ Be concise: 2-5 sentences, with a short code example only if it helps."""
 
 
 def build_context(chunks: list[dict]) -> str:
-    return "\n\n".join(f"[{i}] PEP {c['pep']} – {c['title']} › {c['section']}\n{c['text']}"
-                       for i, c in enumerate(chunks, 1))
+    return "\n\n".join(
+        f"[{i}] PEP {c['pep']} – {c['title']} › {c['section']}\n{c['text']}" for i, c in enumerate(chunks, 1)
+    )
 
 
 def answer(question: str, retriever: Retriever, k: int = 5) -> dict:
     chunks = retriever.search(question, k=k)
-    sources = [{"n": i, "pep": c["pep"], "title": c["title"], "section": c["section"],
-                "text": c["text"]} for i, c in enumerate(chunks, 1)]
+    sources = [
+        {"n": i, "pep": c["pep"], "title": c["title"], "section": c["section"], "text": c["text"]}
+        for i, c in enumerate(chunks, 1)
+    ]
 
     if not os.getenv("ANTHROPIC_API_KEY"):
         top = chunks[0]
-        text = (f"(No API key set, so here is the most relevant passage.)\n\n"
-                f"From PEP {top['pep']} › {top['section']}: {top['text'][:600]}... [1]")
+        text = (
+            f"(No API key set, so here is the most relevant passage.)\n\n"
+            f"From PEP {top['pep']} › {top['section']}: {top['text'][:600]}... [1]"
+        )
         return {"answer": text, "sources": sources, "mode": "extractive"}
 
     import anthropic
+
     client = anthropic.Anthropic()
     msg = client.messages.create(
-        model=MODEL, max_tokens=500, system=SYSTEM_PROMPT,
-        messages=[{"role": "user",
-                   "content": f"Context:\n{build_context(chunks)}\n\nQuestion: {question}"}],
+        model=MODEL,
+        max_tokens=500,
+        system=SYSTEM_PROMPT,
+        messages=[{"role": "user", "content": f"Context:\n{build_context(chunks)}\n\nQuestion: {question}"}],
     )
     text = "".join(block.text for block in msg.content if block.type == "text")
     return {"answer": text, "sources": sources, "mode": "generative"}

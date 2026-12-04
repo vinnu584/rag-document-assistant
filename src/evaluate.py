@@ -7,11 +7,13 @@ putting the first correct chunk near the top.
 Usage:
     python src/evaluate.py
 """
-from pathlib import Path
+
 import json
 import sys
+from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -38,11 +40,17 @@ def evaluate(retriever: Retriever, questions: list[dict]) -> tuple[pd.DataFrame,
             for k in KS:
                 hits[k] += int(first is not None and first <= k)
             rr_sum += 1 / first if first else 0
-            per_q.append({"method": method, "question": q["question"], "expected": q["pep"],
-                          "top1_pep": results[0]["pep"], "first_correct_rank": first})
+            per_q.append(
+                {
+                    "method": method,
+                    "question": q["question"],
+                    "expected": q["pep"],
+                    "top1_pep": results[0]["pep"],
+                    "first_correct_rank": first,
+                }
+            )
         n = len(questions)
-        rows.append({"method": method, **{f"hit@{k}": round(hits[k] / n, 3) for k in KS},
-                     "MRR": round(rr_sum / n, 3)})
+        rows.append({"method": method, **{f"hit@{k}": round(hits[k] / n, 3) for k in KS}, "MRR": round(rr_sum / n, 3)})
     return pd.DataFrame(rows).set_index("method"), pd.DataFrame(per_q)
 
 
@@ -55,9 +63,16 @@ def main():
 
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / "figures").mkdir(exist_ok=True)
-    (REPORTS / "retrieval_metrics.json").write_text(json.dumps(
-        {"n_questions": len(questions), "n_chunks": len(retriever.chunks),
-         "results": summary.reset_index().to_dict(orient="records")}, indent=2))
+    (REPORTS / "retrieval_metrics.json").write_text(
+        json.dumps(
+            {
+                "n_questions": len(questions),
+                "n_chunks": len(retriever.chunks),
+                "results": summary.reset_index().to_dict(orient="records"),
+            },
+            indent=2,
+        )
+    )
     per_q.to_csv(REPORTS / "retrieval_per_question.csv", index=False)
     misses = per_q[(per_q["method"] == "hybrid") & (per_q["first_correct_rank"] != 1)]
     if len(misses):
@@ -65,13 +80,15 @@ def main():
         print(misses[["question", "expected", "top1_pep", "first_correct_rank"]].to_string(index=False))
 
     ax = summary[[f"hit@{k}" for k in KS] + ["MRR"]].T.plot.bar(
-        figsize=(7, 4), color=["#a9c5d9", "#6c9fc4", "#2a6f97"], rot=0)
+        figsize=(7, 4), color=["#a9c5d9", "#6c9fc4", "#2a6f97"], rot=0
+    )
     ax.set_ylim(0, 1.05)
     ax.set_title(f"Retrieval quality on {len(questions)} labelled questions")
     ax.legend(title="retriever")
     for p in ax.patches:
-        ax.annotate(f"{p.get_height():.2f}", (p.get_x() + p.get_width() / 2, p.get_height() + 0.01),
-                    ha="center", fontsize=7)
+        ax.annotate(
+            f"{p.get_height():.2f}", (p.get_x() + p.get_width() / 2, p.get_height() + 0.01), ha="center", fontsize=7
+        )
     plt.tight_layout()
     plt.savefig(REPORTS / "figures" / "retrieval_comparison.png", dpi=150)
 

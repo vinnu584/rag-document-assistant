@@ -6,19 +6,47 @@ keeps its source (PEP number, title, section) for citations.
 Usage:
     python src/ingest.py
 """
-from pathlib import Path
+
 import json
 import re
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "peps"
 CHUNKS_PATH = ROOT / "data" / "chunks.jsonl"
 BASE_URL = "https://raw.githubusercontent.com/python/peps/main/peps/pep-{:04d}.rst"
 
-PEPS = [8, 20, 257, 484, 492, 498, 526, 557, 570, 572, 584, 585, 586, 589, 594, 604,
-        616, 618, 634, 635, 636, 654, 673, 695, 701, 703, 3107]
+PEPS = [
+    8,
+    20,
+    257,
+    484,
+    492,
+    498,
+    526,
+    557,
+    570,
+    572,
+    584,
+    585,
+    586,
+    589,
+    594,
+    604,
+    616,
+    618,
+    634,
+    635,
+    636,
+    654,
+    673,
+    695,
+    701,
+    703,
+    3107,
+]
 CHUNK_WORDS = 220
 OVERLAP_WORDS = 50
 
@@ -63,9 +91,9 @@ def parse_pep(text: str) -> tuple[str, list[tuple[str, str]]]:
 
 
 def clean(text: str) -> str:
-    text = re.sub(r"^\.\. .*$", "", text, flags=re.M)        # RST directives / comments
-    text = re.sub(r"`([^`<]+?)\s*<[^>]+>`_+", r"\1", text)    # `link text <url>`_
-    text = re.sub(r":[a-z]+:`([^`]+)`", r"\1", text)          # :pep:`8`, :func:`zip`
+    text = re.sub(r"^\.\. .*$", "", text, flags=re.M)  # RST directives / comments
+    text = re.sub(r"`([^`<]+?)\s*<[^>]+>`_+", r"\1", text)  # `link text <url>`_
+    text = re.sub(r":[a-z]+:`([^`]+)`", r"\1", text)  # :pep:`8`, :func:`zip`
     text = text.replace("``", "")
     return re.sub(r"\s+", " ", text).strip()
 
@@ -75,7 +103,7 @@ def chunk_words(text: str, size=CHUNK_WORDS, overlap=OVERLAP_WORDS) -> list[str]
     if len(words) <= size:
         return [" ".join(words)] if words else []
     step = size - overlap
-    return [" ".join(words[i:i + size]) for i in range(0, len(words) - overlap, step)]
+    return [" ".join(words[i : i + size]) for i in range(0, len(words) - overlap, step)]
 
 
 def build_chunks(paths) -> list[dict]:
@@ -85,14 +113,20 @@ def build_chunks(paths) -> list[dict]:
         title, sections = parse_pep(path.read_text(encoding="utf-8"))
         for heading, text in sections:
             heading = heading.replace("``", "")
-            if heading.lower() in {"copyright", "references", "footnotes", "acknowledgements",
-                                   "acknowledgments"}:
+            if heading.lower() in {"copyright", "references", "footnotes", "acknowledgements", "acknowledgments"}:
                 continue
-            for j, piece in enumerate(chunk_words(clean(text))):
+            for piece in chunk_words(clean(text)):
                 if len(piece.split()) < 15:
                     continue
-                chunks.append({"id": f"pep{number}-{len(chunks)}", "pep": number,
-                               "title": title, "section": heading, "text": piece})
+                chunks.append(
+                    {
+                        "id": f"pep{number}-{len(chunks)}",
+                        "pep": number,
+                        "title": title,
+                        "section": heading,
+                        "text": piece,
+                    }
+                )
     return chunks
 
 

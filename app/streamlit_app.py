@@ -3,8 +3,9 @@
 Run:  streamlit run app/streamlit_app.py
 Set ANTHROPIC_API_KEY for generated answers; without it the app shows extractive answers.
 """
-from pathlib import Path
+
 import sys
+from pathlib import Path
 
 import streamlit as st
 
@@ -40,12 +41,14 @@ with st.sidebar:
 st.title("📚 Ask the Python PEPs")
 st.caption("Answers are grounded in the official PEP documents and cite their sources.")
 
-examples = ["What is the maximum recommended line length?",
-            "How do I write a match statement?",
-            "Can I write a union type as int | str?"]
+examples = [
+    "What is the maximum recommended line length?",
+    "How do I write a match statement?",
+    "Can I write a union type as int | str?",
+]
 cols = st.columns(len(examples))
 clicked = None
-for col, ex in zip(cols, examples):
+for col, ex in zip(cols, examples, strict=True):
     if col.button(ex, use_container_width=True):
         clicked = ex
 
